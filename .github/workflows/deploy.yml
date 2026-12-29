@@ -1,0 +1,133 @@
+name: Build and Deploy Gallery
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate images.json and prepare site
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import shutil
+          import subprocess
+          import urllib.parse
+
+          IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+          CATEGORY_MAP = {
+              "group": "集合SS",
+              "space": "クリスペ",
+              "event": "イベント",
+          }
+
+          items = []
+          if os.path.isdir("images"):
+              for root, _, files in os.walk("images"):
+                  for filename in files:
+                      ext = os.path.splitext(filename)[1].lower()
+                      if ext not in IMG_EXTS:
+                          continue
+
+                      full_path = os.path.join(root, filename)
+                      rel_path = os.path.relpath(full_path, ".").replace(os.sep, "/")
+                      rel_from_images = os.path.relpath(full_path, "images").replace(os.sep, "/")
+                      parts = rel_from_images.split("/")
+
+                      if len(parts) > 1 and parts[0].lower() in CATEGORY_MAP:
+                          category = parts[0].lower()
+                          category_label = CATEGORY_MAP[category]
+                      else:
+                          category = "other"
+                          category_label = "その他"
+
+                      title = os.path.splitext(filename)[0]
+                      src = "./" + urllib.parse.quote(rel_path, safe="/")
+
+                      date_str = ""
+                      ts = 0
+                      try:
+                          res = subprocess.run(
+                              ["git", "--literal-pathspecs", "log", "-1", "--format=%ct %cs", "--", rel_path],
+                              capture_output=True,
+                              text=True,
+                              encoding="utf-8",
+                              errors="replace",
+                              check=False,
+                          )
+                          out = res.stdout.strip()
+                          if out:
+                              ts_s, cs_s = out.split(" ", 1)
+                              ts = int(ts_s)
+                              date_str = cs_s.replace("-", ".")
+                      except Exception:
+                          pass
+
+                      items.append({
+                          "src": src,
+                          "title": title,
+                          "category": category,
+                          "categoryLabel": category_label,
+                          "date": date_str,
+                          "ts": ts,
+                          "name": rel_from_images,
+                      })
+
+          # 追加日が新しい順（同日はファイル名順）
+          items.sort(key=lambda x: (-x["ts"], x["name"]))
+          for item in items:
+              item.pop("ts", None)
+              item.pop("name", None)
+
+          if os.path.exists("_site"):
+              shutil.rmtree("_site")
+          os.makedirs("_site")
+
+          ignore = {".git", ".github", "_site", "README.md", "LICENSE", ".gitignore"}
+          for entry in os.listdir("."):
+              if entry in ignore:
+                  continue
+              dst = os.path.join("_site", entry)
+              if os.path.isdir(entry):
+                  shutil.copytree(entry, dst)
+              else:
+                  shutil.copy2(entry, dst)
+
+          with open("_site/images.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, ensure_ascii=False, indent=2)
+
+          print(f"Generated _site/images.json with {len(items)} image(s).")
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
