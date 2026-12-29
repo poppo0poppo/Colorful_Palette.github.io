@@ -3,29 +3,850 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>チーム公式サイト</title>
+  <title>からふるぱれっと | PSO2 NGS Ship10 チームサイト</title>
+  <meta name="description" content="PSO2 NGS Ship10 のまったり交流チーム「からふるぱれっと（Colorful Palette）」の公式サイト・SSギャラリーです。">
   <style>
-    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
-    header { border-bottom: 2px solid #0969da; padding-bottom: 12px; margin-bottom: 24px; }
-    .card { background: #f6f8fa; padding: 16px 20px; border-radius: 8px; margin-bottom: 16px; }
+    :root {
+      --bg: #0f141e;
+      --bg-sub: #151c29;
+      --card: #1a2333;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #eef2f8;
+      --muted: #a7b4c8;
+      --cyan: #38bdf8;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+      --mint: #34d399;
+      --violet: #a78bfa;
+      --palette-grad: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #f472b6, #a78bfa);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(244, 114, 182, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.1), transparent 40%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 上部パレットライン */
+    .palette-bar {
+      height: 4px;
+      background: var(--palette-grad);
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 20, 30, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: 1060px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--palette-grad);
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* ヒーロー */
+    .hero {
+      padding: 76px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 45%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: #d6e0ee;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* チーム紹介カード */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .accent-cyan::before { background: var(--cyan); }
+    .accent-pink::before { background: var(--pink); }
+    .accent-mint::before { background: var(--mint); }
+
+    .info-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ギャラリー */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-sub);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .gallery-card:hover,
+    .gallery-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+      outline: none;
+    }
+
+    .gallery-card.hidden {
+      display: none;
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: center;
+      padding: 16px;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #0284c7 0%, #6366f1 55%, #ec4899 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 60%, #818cf8 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #be185d 0%, #a855f7 55%, #38bdf8 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #b45309 0%, #ec4899 60%, #8b5cf6 100%); }
+
+    .gallery-body {
+      padding: 14px 16px;
+    }
+
+    .gallery-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gallery-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* お知らせ */
+    .news-list {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 22px;
+      list-style: none;
+    }
+
+    .news-item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 92px;
+    }
+
+    .news-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .news-tag.event {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .news-text {
+      font-size: 0.94rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* 加入案内・データ */
+    .join-box {
+      background: linear-gradient(135deg, rgba(26, 35, 51, 0.95), rgba(30, 41, 64, 0.95));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      color: var(--cyan);
+      font-weight: 700;
+      min-width: 96px;
+      flex-shrink: 0;
+    }
+
+    /* ライトボックス */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 9, 15, 0.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 20, 30, 0.85);
+      color: #fff;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lightbox-media {
+      width: 100%;
+      background: #090c12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: none;
+    }
+
+    #lightbox-fallback {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 60vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .lightbox-caption {
+      padding: 16px 20px;
+    }
+
+    .lightbox-caption h4 {
+      font-size: 1.02rem;
+      margin-bottom: 2px;
+    }
+
+    .lightbox-caption p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding: 28px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    footer .team-sign {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 52px 0 44px;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .join-box {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="palette-bar"></div>
+
   <header>
-    <h1>チーム名</h1>
-    <p>チームの活動紹介・お知らせ・リンク集</p>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>からふるぱれっと</span>
+      </a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#about">活動内容</a>
+        <a href="#gallery">ギャラリー</a>
+        <a href="#news">お知らせ</a>
+        <a href="#join">チーム情報</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="card">
-      <h2>概要</h2>
-      <p>ここにチームの目的やメンバー紹介を書きます。</p>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge">PSO2 NGS / Ship10</div>
+      <h1>からふるぱれっと</h1>
+      <div class="hero-sub">Colorful Palette</div>
+      <p>
+        それぞれの色を持ち寄って、自分のペースでまったり楽しむチームです。<br>
+        雑談やスクリーンショット撮影、クリエイティブスペース作りなど、日々の思い出をここにまとめています。
+      </p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-primary">フォトギャラリーを見る</a>
+        <a href="#news" class="btn btn-outline">お知らせをチェック</a>
+      </div>
     </section>
-    <section class="card">
-      <h2>お知らせ</h2>
-      <ul>
-        <li>チームサイトを公開しました。</li>
+
+    <section id="about">
+      <div class="section-head">
+        <span class="section-label">About</span>
+        <h2 class="section-title">チームの雰囲気・活動内容</h2>
+      </div>
+      <div class="grid-3">
+        <div class="info-card accent-cyan">
+          <h3>まったり交流・雑談</h3>
+          <p>ソロ活動もパーティーも自由。インしたときに挨拶したり、気が向いたときに雑談したりできる気軽な空気感を大切にしています。</p>
+        </div>
+        <div class="info-card accent-pink">
+          <h3>SS撮影・ギャラリー共有</h3>
+          <p>コーデ自慢や集合写真、季節イベントのワンシーンを随時アップ。クリックすると大きなサイズでゆっくり見られます。</p>
+        </div>
+        <div class="info-card accent-mint">
+          <h3>クリスペ・ミニイベント</h3>
+          <p>チームスペースやイベント用ステージづくりも実施中。集まったときに撮影会やちょっとした企画をマイペースに楽しんでいます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <span class="section-label">Gallery</span>
+        <h2 class="section-title">フォトギャラリー</h2>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="ギャラリー絞り込み">
+        <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+        <button type="button" class="filter-btn" data-filter="group">集合SS</button>
+        <button type="button" class="filter-btn" data-filter="space">クリスペ</button>
+        <button type="button" class="filter-btn" data-filter="event">イベント</button>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card" data-category="group" role="button" tabindex="0">
+          <div class="gallery-thumb thumb-1">
+            <!-- 実画像を入れるときはこのテキストを下の<img>に差し替え -->
+            <span>SS準備中（集合写真）</span>
+          </div>
+          <div class="gallery-body">
+            <h3 class="gallery-title">チームの思い出アルバム</h3>
+            <p class="gallery-meta">集合SS・随時追加予定</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="space" role="button" tabindex="0">
+          <div class="gallery-thumb thumb-2">
+            <span>SS準備中（チームスペース）</span>
+          </div>
+          <div class="gallery-body">
+            <h3 class="gallery-title">クリエイティブスペース紹介</h3>
+            <p class="gallery-meta">クリスペ・チーム拠点</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="event" role="button" tabindex="0">
+          <div class="gallery-thumb thumb-3">
+            <span>SS準備中（イベント・撮影会）</span>
+          </div>
+          <div class="gallery-body">
+            <h3 class="gallery-title">季節イベント＆撮影会</h3>
+            <p class="gallery-meta">イベント・交流企画</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="group" role="button" tabindex="0">
+          <div class="gallery-thumb thumb-4">
+            <span>SS準備中（日常のひとコマ）</span>
+          </div>
+          <div class="gallery-body">
+            <h3 class="gallery-title">日常のロビー・冒険スナップ</h3>
+            <p class="gallery-meta">集合SS・フリーショット</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="section-head">
+        <span class="section-label">News</span>
+        <h2 class="section-title">お知らせ</h2>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.12.29</span>
+          <span class="news-tag">お知らせ</span>
+          <span class="news-text">「からふるぱれっと」チームサイト＆フォトギャラリーを公開しました。</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">随時更新</span>
+          <span class="news-tag event">ギャラリー</span>
+          <span class="news-text">チームで撮影したSSやチームスペースの写真を順次追加していきます。</span>
+        </li>
       </ul>
     </section>
+
+    <section id="join">
+      <div class="section-head">
+        <span class="section-label">Team Info</span>
+        <h2 class="section-title">チーム情報・ご連絡</h2>
+      </div>
+      <div class="join-box">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-key">チーム名</span>
+            <span>からふるぱれっと</span>
+          </li>
+          <li>
+            <span class="spec-key">活動シップ</span>
+            <span>Ship10（ナウシズ）</span>
+          </li>
+          <li>
+            <span class="spec-key">プレイスタイル</span>
+            <span>まったり・雑談・SS・クリスペ</span>
+          </li>
+          <li>
+            <span class="spec-key">参加ペース</span>
+            <span>ログイン自由・マイペースOK</span>
+          </li>
+        </ul>
+        <div>
+          <h3 style="margin-bottom: 10px; font-size: 1.05rem;">見学・加入をご希望の方へ</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            復帰された方も、これから始める方も大歓迎です。ゲーム内のチーム検索から「からふるぱれっと」をお探しいただくか、チームメンバーまでお気軽にお声がけください。
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container">
+      <p class="team-sign">PSO2 NGS Ship10「からふるぱれっと」</p>
+      <p>
+        掲載しているスクリーンショットの権利表記：©SEGA<br>
+        『PHANTASY STAR ONLINE 2 NEW GENESIS』の画像・動画は株式会社セガの著作物利用ガイドラインに従って掲載しています。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 画像拡大モーダル -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="閉じる">×</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" alt="">
+        <div id="lightbox-fallback"></div>
+      </div>
+      <div class="lightbox-caption">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-meta"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.gallery-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxFallback = document.getElementById('lightbox-fallback');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxMeta = document.getElementById('lightbox-meta');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const title = card.querySelector('.gallery-title').textContent;
+      const meta = card.querySelector('.gallery-meta').textContent;
+      const thumb = card.querySelector('.gallery-thumb');
+
+      lightboxTitle.textContent = title;
+      lightboxMeta.textContent = meta;
+
+      if (img && img.getAttribute('src')) {
+        lightboxImg.src = img.getAttribute('src');
+        lightboxImg.alt = img.alt || title;
+        lightboxImg.style.display = 'block';
+        lightboxFallback.style.display = 'none';
+      } else {
+        const style = getComputedStyle(thumb);
+        lightboxImg.style.display = 'none';
+        lightboxFallback.style.display = 'flex';
+        lightboxFallback.style.backgroundImage = style.backgroundImage;
+        lightboxFallback.style.backgroundColor = style.backgroundColor;
+        lightboxFallback.textContent = thumb.textContent.trim();
+      }
+
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => openLightbox(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(card);
+        }
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  </script>
 </body>
 </html>
