@@ -600,11 +600,41 @@
       border-color: #fde68a;
     }
 
+    .news-tag.info {
+      background: #e0f2fe;
+      color: var(--cyan-dark);
+      border-color: #bae6fd;
+    }
+
+    .news-tag.important {
+      background: #fce7f3;
+      color: var(--pink-dark);
+      border-color: #fbcfe8;
+    }
+
     .news-text {
       font-size: 0.93rem;
       color: var(--text);
       flex: 1;
       min-width: 200px;
+    }
+
+    .news-text a {
+      color: var(--cyan-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .news-text a:hover {
+      opacity: 0.78;
+    }
+
+    .news-empty {
+      padding: 18px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     /* 加入案内・データ */
@@ -949,17 +979,8 @@
         <span class="section-label">News</span>
         <h2 class="section-title">お知らせ</h2>
       </div>
-      <ul class="news-list">
-        <li class="news-item">
-          <span class="news-date">2026.12.29</span>
-          <span class="news-tag">お知らせ</span>
-          <span class="news-text">「からふるぱれっと」チームサイト＆フォトギャラリーを公開しました。</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">随時更新</span>
-          <span class="news-tag event">ギャラリー</span>
-          <span class="news-text">チームで撮影したSSやチームスペースの写真を順次追加していきます。</span>
-        </li>
+      <ul id="news-list" class="news-list">
+        <li class="news-empty">お知らせを読み込み中...</li>
       </ul>
     </section>
 
@@ -1203,6 +1224,119 @@
       }
     }
 
+    function appendTextWithLinks(container, text) {
+      const linkRe = /\[([^\]]+)\]\(([^)]+)\)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = linkRe.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+
+        const label = match[1];
+        const url = match[2].trim();
+
+        if (/^(https?:\/\/|#|\.\/)/i.test(url)) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.textContent = label;
+          if (/^https?:\/\//i.test(url)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          container.appendChild(a);
+        } else {
+          container.appendChild(document.createTextNode(match[0]));
+        }
+
+        lastIndex = linkRe.lastIndex;
+      }
+
+      if (lastIndex < text.length) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    async function loadNews() {
+      const newsList = document.getElementById('news-list');
+      if (!newsList) return;
+
+      const tagClassMap = new Map([
+        ['ギャラリー', 'event'],
+        ['イベント', 'event'],
+        ['更新', 'info'],
+        ['SS', 'info'],
+        ['クリスペ', 'info'],
+        ['重要', 'important'],
+        ['募集', 'important'],
+      ]);
+
+      try {
+        const res = await fetch('./news.txt', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const raw = (await res.text()).replace(/^\uFEFF/, '');
+        const lines = raw.split(/\r?\n/);
+        const items = [];
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('#')) continue;
+
+          const match = line.match(/^([^|｜]+)[|｜]([^|｜]+)[|｜](.+)$/);
+          if (!match) continue;
+
+          const date = match[1].trim();
+          const tag = match[2].trim();
+          const text = match[3].trim();
+          if (!date || !tag || !text) continue;
+
+          items.push({ date, tag, text });
+        }
+
+        newsList.innerHTML = '';
+
+        if (items.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'news-empty';
+          empty.textContent = '現在お知らせはありません。';
+          newsList.appendChild(empty);
+          return;
+        }
+
+        for (const item of items) {
+          const li = document.createElement('li');
+          li.className = 'news-item';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'news-date';
+          dateSpan.textContent = item.date;
+
+          const tagSpan = document.createElement('span');
+          const extraClass = tagClassMap.get(item.tag);
+          tagSpan.className = extraClass ? `news-tag ${extraClass}` : 'news-tag';
+          tagSpan.textContent = item.tag;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'news-text';
+          appendTextWithLinks(textSpan, item.text);
+
+          li.appendChild(dateSpan);
+          li.appendChild(tagSpan);
+          li.appendChild(textSpan);
+          newsList.appendChild(li);
+        }
+      } catch (err) {
+        newsList.innerHTML = '';
+        const empty = document.createElement('li');
+        empty.className = 'news-empty';
+        empty.textContent = 'お知らせを読み込めませんでした。リポジトリ直下に news.txt があるか確認してください。';
+        newsList.appendChild(empty);
+      }
+    }
+
+    loadNews();
     loadGallery();
   </script>
 </body>
