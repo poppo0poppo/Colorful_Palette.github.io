@@ -55,13 +55,11 @@
       padding: 0 20px;
     }
 
-    /* 上部パレットライン */
     .palette-bar {
       height: 4px;
       background: var(--palette-grad);
     }
 
-    /* ヘッダー */
     header {
       position: sticky;
       top: 0;
@@ -112,7 +110,6 @@
       color: var(--text);
     }
 
-    /* ヒーロー */
     .hero {
       padding: 76px 0 64px;
       text-align: center;
@@ -194,7 +191,6 @@
       color: var(--text);
     }
 
-    /* セクション共通 */
     section {
       padding: 52px 0;
     }
@@ -228,7 +224,6 @@
       background: var(--line);
     }
 
-    /* チーム紹介カード */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -268,11 +263,19 @@
     }
 
     /* ギャラリー */
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
     .filter-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
     }
 
     .filter-btn {
@@ -300,9 +303,19 @@
       color: #fff;
     }
 
+    .filter-btn.hidden {
+      display: none;
+    }
+
+    .gallery-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 18px;
     }
 
@@ -322,22 +335,11 @@
       outline: none;
     }
 
-    .gallery-card.hidden {
-      display: none;
-    }
-
     .gallery-thumb {
       aspect-ratio: 16 / 9;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.05em;
-      color: rgba(255, 255, 255, 0.92);
-      text-align: center;
-      padding: 16px;
+      background: var(--bg-sub);
+      overflow: hidden;
     }
 
     .gallery-thumb img {
@@ -345,26 +347,39 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.25s ease;
     }
 
-    .thumb-1 { background: linear-gradient(135deg, #0284c7 0%, #6366f1 55%, #ec4899 100%); }
-    .thumb-2 { background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 60%, #818cf8 100%); }
-    .thumb-3 { background: linear-gradient(135deg, #be185d 0%, #a855f7 55%, #38bdf8 100%); }
-    .thumb-4 { background: linear-gradient(135deg, #b45309 0%, #ec4899 60%, #8b5cf6 100%); }
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.03);
+    }
 
     .gallery-body {
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
 
     .gallery-title {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .gallery-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    .gallery-empty {
+      background: var(--card);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
     /* お知らせ */
@@ -461,12 +476,12 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(6, 9, 15, 0.9);
+      background: rgba(6, 9, 15, 0.92);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     .lightbox.open {
@@ -475,7 +490,7 @@
 
     .lightbox-inner {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -483,66 +498,84 @@
       position: relative;
     }
 
-    .lightbox-close {
+    .lightbox-close,
+    .lightbox-nav {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 38px;
-      height: 38px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(15, 20, 30, 0.85);
       color: #fff;
-      font-size: 1.3rem;
-      line-height: 1;
       cursor: pointer;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
     }
 
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    .lightbox-close {
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
+    .lightbox-nav.hidden { display: none; }
+
     .lightbox-media {
+      position: relative;
       width: 100%;
       background: #090c12;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 220px;
     }
 
     #lightbox-img {
       width: 100%;
-      max-height: 70vh;
+      max-height: 74vh;
       object-fit: contain;
-      display: none;
-    }
-
-    #lightbox-fallback {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 60vh;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
-      padding: 24px;
-      text-align: center;
+      display: block;
     }
 
     .lightbox-caption {
-      padding: 16px 20px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .lightbox-caption h4 {
-      font-size: 1.02rem;
-      margin-bottom: 2px;
+      font-size: 1rem;
+      word-break: break-all;
     }
 
     .lightbox-caption p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* フッター */
     footer {
       border-top: 1px solid var(--line);
       margin-top: 40px;
@@ -576,6 +609,12 @@
 
       .join-box {
         padding: 20px;
+      }
+
+      .lightbox-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
       }
     }
   </style>
@@ -640,55 +679,19 @@
         <h2 class="section-title">フォトギャラリー</h2>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="ギャラリー絞り込み">
-        <button type="button" class="filter-btn active" data-filter="all">すべて</button>
-        <button type="button" class="filter-btn" data-filter="group">集合SS</button>
-        <button type="button" class="filter-btn" data-filter="space">クリスペ</button>
-        <button type="button" class="filter-btn" data-filter="event">イベント</button>
+      <div class="gallery-toolbar">
+        <div class="filter-bar" role="tablist" aria-label="ギャラリー絞り込み">
+          <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+          <button type="button" class="filter-btn" data-filter="group">集合SS</button>
+          <button type="button" class="filter-btn" data-filter="space">クリスペ</button>
+          <button type="button" class="filter-btn" data-filter="event">イベント</button>
+          <button type="button" class="filter-btn hidden" data-filter="other" id="filter-other">その他</button>
+        </div>
+        <div id="gallery-count" class="gallery-count"></div>
       </div>
 
-      <div class="gallery-grid">
-        <article class="gallery-card" data-category="group" role="button" tabindex="0">
-          <div class="gallery-thumb thumb-1">
-            <!-- 実画像を入れるときはこのテキストを下の<img>に差し替え -->
-            <span>SS準備中（集合写真）</span>
-          </div>
-          <div class="gallery-body">
-            <h3 class="gallery-title">チームの思い出アルバム</h3>
-            <p class="gallery-meta">集合SS・随時追加予定</p>
-          </div>
-        </article>
-
-        <article class="gallery-card" data-category="space" role="button" tabindex="0">
-          <div class="gallery-thumb thumb-2">
-            <span>SS準備中（チームスペース）</span>
-          </div>
-          <div class="gallery-body">
-            <h3 class="gallery-title">クリエイティブスペース紹介</h3>
-            <p class="gallery-meta">クリスペ・チーム拠点</p>
-          </div>
-        </article>
-
-        <article class="gallery-card" data-category="event" role="button" tabindex="0">
-          <div class="gallery-thumb thumb-3">
-            <span>SS準備中（イベント・撮影会）</span>
-          </div>
-          <div class="gallery-body">
-            <h3 class="gallery-title">季節イベント＆撮影会</h3>
-            <p class="gallery-meta">イベント・交流企画</p>
-          </div>
-        </article>
-
-        <article class="gallery-card" data-category="group" role="button" tabindex="0">
-          <div class="gallery-thumb thumb-4">
-            <span>SS準備中（日常のひとコマ）</span>
-          </div>
-          <div class="gallery-body">
-            <h3 class="gallery-title">日常のロビー・冒険スナップ</h3>
-            <p class="gallery-meta">集合SS・フリーショット</p>
-          </div>
-        </article>
-      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div id="gallery-empty" class="gallery-empty" style="display: none;"></div>
     </section>
 
     <section id="news">
@@ -759,8 +762,9 @@
     <div class="lightbox-inner">
       <button type="button" id="lightbox-close" class="lightbox-close" aria-label="閉じる">×</button>
       <div class="lightbox-media">
+        <button type="button" id="lightbox-prev" class="lightbox-nav prev" aria-label="前の画像">‹</button>
         <img id="lightbox-img" alt="">
-        <div id="lightbox-fallback"></div>
+        <button type="button" id="lightbox-next" class="lightbox-nav next" aria-label="次の画像">›</button>
       </div>
       <div class="lightbox-caption">
         <h4 id="lightbox-title"></h4>
@@ -770,52 +774,113 @@
   </div>
 
   <script>
+    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryEmpty = document.getElementById('gallery-empty');
+    const galleryCount = document.getElementById('gallery-count');
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.gallery-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        cards.forEach(card => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !show);
-        });
-      });
-    });
+    const filterOtherBtn = document.getElementById('filter-other');
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxFallback = document.getElementById('lightbox-fallback');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxMeta = document.getElementById('lightbox-meta');
     const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
 
-    function openLightbox(card) {
-      const img = card.querySelector('img');
-      const title = card.querySelector('.gallery-title').textContent;
-      const meta = card.querySelector('.gallery-meta').textContent;
-      const thumb = card.querySelector('.gallery-thumb');
+    let allImages = [];
+    let filteredImages = [];
+    let currentFilter = 'all';
+    let currentIndex = 0;
 
-      lightboxTitle.textContent = title;
-      lightboxMeta.textContent = meta;
+    function formatMeta(item) {
+      return item.date ? `${item.categoryLabel}・${item.date}` : item.categoryLabel;
+    }
 
-      if (img && img.getAttribute('src')) {
-        lightboxImg.src = img.getAttribute('src');
-        lightboxImg.alt = img.alt || title;
-        lightboxImg.style.display = 'block';
-        lightboxFallback.style.display = 'none';
-      } else {
-        const style = getComputedStyle(thumb);
-        lightboxImg.style.display = 'none';
-        lightboxFallback.style.display = 'flex';
-        lightboxFallback.style.backgroundImage = style.backgroundImage;
-        lightboxFallback.style.backgroundColor = style.backgroundColor;
-        lightboxFallback.textContent = thumb.textContent.trim();
+    function renderGallery() {
+      filteredImages = currentFilter === 'all'
+        ? allImages
+        : allImages.filter(item => item.category === currentFilter);
+
+      galleryGrid.innerHTML = '';
+
+      if (allImages.length === 0) {
+        galleryCount.textContent = '';
+        galleryEmpty.style.display = 'block';
+        galleryEmpty.textContent = 'ただいまSSを準備中です。GitHubの images フォルダに画像を追加すると、ここに自動で表示されます。';
+        return;
       }
 
+      galleryCount.textContent = `${filteredImages.length}枚表示中`;
+
+      if (filteredImages.length === 0) {
+        galleryEmpty.style.display = 'block';
+        galleryEmpty.textContent = 'このカテゴリの画像はまだありません。';
+        return;
+      }
+
+      galleryEmpty.style.display = 'none';
+
+      filteredImages.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'gallery-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const thumb = document.createElement('div');
+        thumb.className = 'gallery-thumb';
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'gallery-body';
+
+        const title = document.createElement('h3');
+        title.className = 'gallery-title';
+        title.textContent = item.title;
+
+        const meta = document.createElement('p');
+        meta.className = 'gallery-meta';
+        meta.textContent = formatMeta(item);
+
+        body.appendChild(title);
+        body.appendChild(meta);
+        card.appendChild(thumb);
+        card.appendChild(body);
+
+        card.addEventListener('click', () => openLightbox(index));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(index);
+          }
+        });
+
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function updateLightboxContent() {
+      const item = filteredImages[currentIndex];
+      if (!item) return;
+
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxMeta.textContent = `${formatMeta(item)}（${currentIndex + 1} / ${filteredImages.length}）`;
+
+      const showNav = filteredImages.length > 1;
+      lightboxPrev.classList.toggle('hidden', !showNav);
+      lightboxNext.classList.toggle('hidden', !showNav);
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightboxContent();
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -828,25 +893,54 @@
       document.body.style.overflow = '';
     }
 
-    cards.forEach(card => {
-      card.addEventListener('click', () => openLightbox(card));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightbox(card);
-        }
+    function moveLightbox(step) {
+      if (filteredImages.length <= 1) return;
+      currentIndex = (currentIndex + step + filteredImages.length) % filteredImages.length;
+      updateLightboxContent();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderGallery();
       });
     });
 
     lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => moveLightbox(-1));
+    lightboxNext.addEventListener('click', () => moveLightbox(1));
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-        closeLightbox();
-      }
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') moveLightbox(-1);
+      if (e.key === 'ArrowRight') moveLightbox(1);
     });
+
+    async function loadGallery() {
+      try {
+        const res = await fetch('./images.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allImages = Array.isArray(data) ? data : [];
+
+        const hasOther = allImages.some(item => item.category === 'other');
+        filterOtherBtn.classList.toggle('hidden', !hasOther);
+
+        renderGallery();
+      } catch (err) {
+        galleryCount.textContent = '';
+        galleryEmpty.style.display = 'block';
+        galleryEmpty.textContent = 'ギャラリーを読み込めませんでした。Settings → Pages の Source が「GitHub Actions」になり、Actions タブの処理が緑色のチェックになっているか確認してください。';
+      }
+    }
+
+    loadGallery();
   </script>
 </body>
 </html>
